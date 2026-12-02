@@ -1,23 +1,31 @@
-# apache_kafka_data_stream
+# Kafka Ride-Sharing Streaming Pipeline
 
-# Real-Time Ride-Sharing Trips Stream
+## Summary
+Built an end-to-end streaming pipeline that generates synthetic ride-sharing events, publishes them through Apache Kafka, persists them in PostgreSQL, and displays live metrics through a Streamlit dashboard.
 
-This project implements a real-time data streaming pipeline for ride-sharing trips using:
+## Architecture
+Synthetic trip producer → Kafka → Python consumer → PostgreSQL → Streamlit dashboard
 
-- Apache Kafka – message broker for streaming trip events  
-- PostgreSQL – storage for trips data  
-- Streamlit – live dashboard for real-time monitoring  
-- Docker Compose – runs Kafka and PostgreSQL
+## Implementation
+- The producer generates trip events containing attributes such as city, distance, fare, surge, and trip status.
+- Kafka decouples event production from consumption.
+- The consumer writes trip records to PostgreSQL for downstream analysis.
+- Streamlit displays streaming trip metrics.
+- Docker Compose defines the Kafka and PostgreSQL services.
 
-The system continuously generates synthetic ride-sharing trips (city, distance, fare, surge, status, etc.), streams them through Kafka, stores them in PostgreSQL, and visualizes key metrics in a live dashboard.
+## Repository structure
+- `producer.py`: synthetic event generation
+- `consumer.py`: ingestion into PostgreSQL
+- `dashboard.py`: monitoring dashboard
+- `docker-compose.yml`: infrastructure configuration
+- `requirements.txt`: Python dependencies
+- `ScreenshotsForGrading/`: example outputs
 
-## Project Structure
+## Getting started
+Install Docker and Python, inspect the local service configuration, and install dependencies with `pip install -r requirements.txt`. Start the infrastructure with `docker compose up -d`, run the producer and consumer in separate terminals, and launch the dashboard with `streamlit run dashboard.py`.
 
-```text
-apache_kafka_data_streamer/
-├── consumer.py        # Kafka consumer → inserts trips into PostgreSQL
-├── producer.py        # Kafka producer → generates synthetic trips
-├── dashboard.py       # Streamlit dashboard (real-time view)
-├── docker-compose.yml # Kafka + PostgreSQL services
-├── requirements.txt   # Python dependencies
-└── ScreenshotsForGrading/  # Example output screenshots (optional)
+## Scope
+This is a local demonstration using synthetic data. Production-scale throughput, fault tolerance, and delivery guarantees have not been benchmarked.
+
+## Technologies
+Apache Kafka, PostgreSQL, Python, Streamlit, Docker Compose.
